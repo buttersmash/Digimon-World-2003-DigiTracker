@@ -1,0 +1,142 @@
+{
+  "config/eu/fieldstg.yaml": {
+    "sha256": "d5aa439e61a60b15a138eddd57c6d7fb75930e7c37eede9996e0216f589469e4",
+    "edits": [
+      {
+        "line": 98,
+        "remove": 0,
+        "insert": "      # Append the pause adapter after the last original byte. The stage\n      # programs can keep all their original references into FIELDSTG.\n      - { start: 0x18E98, type: c, name: tracker_pause, linker_section_order: .data, extract: false }\n      - [0x18E98, .data, tracker_pause]\n"
+      }
+    ]
+  },
+  "include/battle/report.h": {
+    "sha256": "6bc5040cd199a47b651281390f382e9039dde097cb17ff1e14473c0b4054a93c",
+    "edits": [
+      {
+        "line": 30,
+        "remove": 10,
+        "insert": "#include \"engine/evolution.h\"\n"
+      }
+    ]
+  },
+  "include/menus/digimon_lab.h": {
+    "sha256": "8199cf89fdf7ffdd897cae18e049d73bc3a1ca0add0e8137c07424ec0c84a328",
+    "edits": []
+  },
+  "src/battle/report/data/stfgtrep.c": {
+    "sha256": "ed2bd3903c6fa81ef64f64b887273ae1d3e32a606ee2b26c30a59371b785fb5b",
+    "edits": [
+      {
+        "line": 684,
+        "remove": 370,
+        "insert": "#define EVOLUTION_TABLE STFGTREP_evolutionLists\n#include \"shared/evolution_data.inc.c\"\n#undef EVOLUTION_TABLE\n"
+      }
+    ]
+  },
+  "src/engine/file/file_table.c": {
+    "sha256": "9eb625108afe15fd35710e971e81d5e9ccc46906f4ba5140b4e9be94059b03b5",
+    "edits": [
+      {
+        "line": 2,
+        "remove": 0,
+        "insert": "#include \"mods/tracker_disc.h\"\n"
+      },
+      {
+        "line": 928,
+        "column": 17,
+        "remove": 3,
+        "insert": "TRACKER_FIELD_LBA"
+      },
+      {
+        "line": 968,
+        "column": 22,
+        "remove": 3,
+        "insert": "TRACKER_STATUS_LBA"
+      },
+      {
+        "line": 1481,
+        "column": 53,
+        "remove": 6,
+        "insert": "TRACKER_FIELD_SECTORS"
+      },
+      {
+        "line": 1501,
+        "column": 61,
+        "remove": 6,
+        "insert": "TRACKER_STATUS_SECTORS"
+      }
+    ]
+  },
+  "src/field/field_mode/field.c": {
+    "sha256": "bdd84a8bacb7bd90ca130d06a262c5b9c430a86c70798e225598cc6ab74c87aa",
+    "edits": [
+      {
+        "line": 8,
+        "remove": 0,
+        "insert": "#if VERSION_EU\nFieldMenu *FIELDSTG_createTrackerPause(s32 layer, s32 cursor);\n#else\n#define FIELDSTG_createTrackerPause createFieldMenu\n#endif\n"
+      },
+      {
+        "line": 477,
+        "remove": 1,
+        "insert": "            children->menu = FIELDSTG_createTrackerPause(FIELD_LAYER_MAP, 0);\n"
+      }
+    ]
+  },
+  "src/menus/digimon_lab/lab.c": {
+    "sha256": "5b7936ca36a30ea29071b91708ee1c2b944047fe229f7d8251ac9e7c27c528f8",
+    "edits": []
+  },
+  "src/menus/digimon_lab/menu.c": {
+    "sha256": "f30355f744fe4e376479796c5e48915006b0fca6c993111bf72c51b2c477750b",
+    "edits": []
+  },
+  "src/menus/digimon_lab/recipe_screen.c": {
+    "sha256": "4252494b1b216618eda9956d04d0995b5fc8d15c7bcf880f7b21c8b2108215d0",
+    "edits": []
+  },
+  "src/menus/field_menu/menu.c": {
+    "sha256": "74d457b777dbf90afce9150c2da29798e059b664476a065f78b18b31dae28b66",
+    "edits": [
+      {
+        "line": 5,
+        "remove": 0,
+        "insert": "#include \"shared/tracker_pause.inc.c\"\n"
+      },
+      {
+        "line": 14,
+        "remove": 0,
+        "insert": "#include \"tracker_screen.inc.c\"\n\nstatic void loadStatusTextures(void) {\n    TimLoader loader;\n\n    initTimLoader(&loader);\n    loader.setImagePos(0x280, 0x100);\n    loader.loadArchive(FILE_CACHE.getEntry((FILE_STATUS_SPRITES + 1) << 16));\n}\n\nstatic void loadStatusBackground(FieldMenuScreen *menu) {\n    TimLoader loader;\n\n    initTimLoader(&loader);\n    loader.setImagePos(0x380, 0x100);\n    loader.loadArchive(FILE_CACHE.getEntry(menu->bgArchive1));\n    loader.setImagePos(0x300, 0x100);\n    loader.loadArchive(FILE_CACHE.getEntry(menu->bgArchive2));\n    loader.setImagePos(0x280, 0);\n    loader.setClutPos(0x140, 0x100);\n    loader.loadArchive(FILE_CACHE.getEntry(menu->bgArchive));\n}\n\n"
+      },
+      {
+        "line": 22,
+        "remove": 0,
+        "insert": "        /* The extra row follows the five standard rows and optional Card\n           Folders. Leave the original, unlisted demo entries intact. */\n        if (FIELD_MENU_CHOICE.option == 5 + FIELD_MENU_CHOICE.extra) {\n            children->screen = createTrackerScreen();\n            menu->substate++;\n            break;\n        }\n"
+      },
+      {
+        "line": 32,
+        "remove": 1,
+        "insert": "            children->fieldMenu = STSTATUS_createTrackerPause(menu->layer, FIELD_MENU_CHOICE.option);\n"
+      },
+      {
+        "line": 61,
+        "remove": 2,
+        "insert": ""
+      },
+      {
+        "line": 70,
+        "remove": 0,
+        "insert": "            trackerAssetsReady();\n"
+      },
+      {
+        "line": 74,
+        "remove": 9,
+        "insert": "                FILE_CACHE.isLoading(menu->bgFile2) == 0 && trackerAssetsReady()) {\n                /* Load once before drawing any menu. Map palettes go last\n                   because they occupy three unused rows of the chart. */\n                loadChartTextures();\n                loadStatusBackground(menu);\n"
+      },
+      {
+        "line": 131,
+        "remove": 5,
+        "insert": "    loadStatusTextures();\n"
+      }
+    ]
+  }
+}
