@@ -29,7 +29,7 @@ See the next reachable forms for each partner and track the levels and stats the
 ## Features
 
 - View the next reachable digivolutions for each partner.
-- Track level, stat and resistance requirements with progress bars.
+- Track level, stat, and resistance requirements with progress bars.
 - Locked digivolutions have their names and portraits hidden until unlocked.
 - New progression paths appear as you unlock forms.
 - Uses native game UI assets.
