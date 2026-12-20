@@ -32,7 +32,7 @@ See the next reachable forms for each partner and track the levels and stats the
 - Track level, stat and resistance requirements with progress bars.
 - Locked digivolutions have their names and portraits hidden until unlocked.
 - New progression paths appear as you unlock forms.
-- Animated partner switching and native game UI assets.
+- Uses native game UI assets.
 - No changes to existing digivolution requirements or game balance.
 
 ## Install
